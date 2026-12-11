@@ -24,6 +24,30 @@
           "value": "将普通分拆中符合条件的大小与各普通分拆中大小不同于阈值的部件逐次配对。冻结的构造在带标记的普通分拆上给出了正反两个方向。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty partition has no valid marks. Missing sizes qualify up to the inclusive largest part. Threshold equality is excluded, and thresholds above the weight retain all full-set marks.",
+        "correspondence": {
+          "conclusion": "For each parameter pair, the formalization asks for one equivalence and fixes both of its directional values by iterations on the marked carriers.",
+          "correspondence": "The two marked subtypes count exactly the individual contributions to the two sides. An equivalence with the prescribed evaluations supplies a specific answer to the source request.",
+          "definitions": "Page eight counts positive sizes up to and including the largest part that occur fewer times than the threshold. Page nine and the proof on page eleven count individual occurrences of parts of other sizes.",
+          "hypotheses": "The threshold is a positive integer, and the coefficient index begins at zero. The target uses natural weights, a positive threshold and ordinary partitions into positive parts.",
+          "reviewer": "site-review-ol-q2y1NMGWTtHgxiHyKJ-gxqRlLgXxWtBWT2G_tevs",
+          "scope": "The original question permits any valid bijective proof. The formalization prescribes one construction using conjugation, equal-weight exchanges and bounded alternating paths on the same marked sets.",
+          "source_statement": "Page eleven asks for a combinatorial proof and page sixteen asks for a bijective proof of the ordinary-partition identity in Theorem Two dot Nine."
+        },
+        "dependencies": "The target imports Mathlib and defines the carriers and all operations locally. The fixed Trureturing theorem for the overpartition analogue answers Question Three on page seventeen.",
+        "domains": "Both carriers use ordinary partitions of the same arbitrary nonnegative weight, with natural size and occurrence marks. The threshold is any positive natural number.",
+        "evidence": {
+          "audit_sha256": "2e15fab93b7c8db111cbb6fc8413c38ff472c9651aa0946e6a487fa09d321b69",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ec6ce8c55f7ca6408184b60ce921a76a5629866ded21cfc2e01a168396a5d476"
+        },
+        "nonvacuity": "At weight four and threshold two the authors give an instance with nine eligible sizes counted across partitions and nine individual nonthreshold occurrences.",
+        "preparer": "site-publication-ff63f3744940e8f3091c0ef0f0510c7c6679e131",
+        "reviewer": "site-review-ol-q2y1NMGWTtHgxiHyKJ-gxqRlLgXxWtBWT2G_tevs",
+        "source_sha256": "651d0ce3f7766c88e3cca7f844a6487099f266ea0ea15e86dd810b28a6f06f77",
+        "target_digest": "24022664b514657b96ad237643fcd7889a20fac56cf4d7fab74c1e9fd159bc54"
+      },
       "source": {
         "authors": [
           "Subhash Chand Bhoria",
@@ -36,7 +60,7 @@
         "revision": "ff63f3744940e8f3091c0ef0f0510c7c6679e131",
         "sha256": "651d0ce3f7766c88e3cca7f844a6487099f266ea0ea15e86dd810b28a6f06f77"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "24022664b514657b96ad237643fcd7889a20fac56cf4d7fab74c1e9fd159bc54"
     }
   }

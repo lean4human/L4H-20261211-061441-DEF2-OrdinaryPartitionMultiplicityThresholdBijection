@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At weight zero positivity forces the empty partition. Threshold one and thresholds above the weight are both in the quantified domain.",
+      "clause": "partition-domain",
+      "conclusion": "The same ordinary partitions underlie the two marked subtypes for each fixed weight and threshold.",
+      "definitions": "An unrestricted ordinary partition is represented by its multiset of parts, all positive and summing to the specified weight. The supremum gives the largest part, with zero for the empty multiset.",
+      "dependencies": "The domain uses Mathlib multisets, natural numbers, sums, membership, and the supremum of the finite support.",
+      "hypotheses": "Positive threshold is the sole global assumption. Positivity of parts and the weight condition define the carrier of both kinds of marks.",
+      "nonvacuity": "For every natural weight there is a partition into ones, with the empty partition at weight zero. Positive thresholds include one.",
+      "quantifiers": "The theorem ranges over every nonnegative weight and every positive threshold. The source series starts at weight zero and the Lean binder quantifies over both natural parameters.",
+      "scope_and_credit": "Section Two, subsection Four on pages eight and nine supplies the ordinary-partition domain and positive threshold. The explicit empty-partition convention is the formalization of the constant term.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The largest part may qualify if its multiplicity is small enough. A size at the threshold is excluded, and every missing size in the interval qualifies.",
+      "clause": "eligible-size",
+      "conclusion": "Each eligible size contributes one pair for its partition, regardless of how many times that size occurs.",
+      "definitions": "The left subtype stores a multiset and one marked size. Its multiplicity is the multiset count, which is zero for an absent size.",
+      "dependencies": "This predicate uses the partition carrier, natural inequalities and the multiset count, all defined within the frozen target.",
+      "hypotheses": "The mark is at least one and at most the largest part. Its multiplicity must be strictly below the positive threshold.",
+      "nonvacuity": "At weight four and threshold two the partition with sole part four contributes four distinct marks, including three absent sizes.",
+      "quantifiers": "For each ordinary partition of the fixed weight, the mark ranges over positive natural sizes through its largest part.",
+      "scope_and_credit": "Page eight explicitly includes the largest part and missing sizes despite the shorter subsection heading. The left set is the authors’ statistic with its marks made explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Absent sizes offer no index. If the threshold is above the total weight the exclusion removes no part occurrences. At weight zero the occurrence subtype is empty.",
+      "clause": "nonthreshold-occurrence",
+      "conclusion": "A nonthreshold size of multiplicity three contributes three triples, so the right subtype counts occurrences with their full multiplicities.",
+      "definitions": "A right mark consists of one part size and a positive index at most its multiplicity. Positivity of the size follows because an actual part occurs in a positive partition.",
+      "dependencies": "The right subtype uses exactly the partition predicate and the count of the marked size. No overline data enter its carrier.",
+      "hypotheses": "The occurrence index must be at least one and at most the count of the size. The part size must differ from the threshold.",
+      "nonvacuity": "At weight four and threshold two the partition containing four ones contributes four right marks of size one.",
+      "quantifiers": "The right subtype ranges over every ordinary partition of the fixed weight and each admissible index of each part size different from the threshold.",
+      "scope_and_credit": "Immediately after Theorem Two dot Nine and at the end of its proof the authors count every occurrence of a part whose size differs from the threshold.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For repeated equal row sizes the rank is one at the first such row and the full multiplicity at the last. Natural subtraction is exact for a valid row.",
+      "clause": "ferrers-marking",
+      "conclusion": "The forward rule subtracts the number of strictly longer rows to recover the occurrence index. The reverse rule adds that number and transposes back.",
+      "definitions": "The conjugate is the multiset of column heights indexed from one. Counting strictly longer rows locates the first row of any given size in descending order.",
+      "dependencies": "The rule uses Ferrers conjugation twice and the contiguous block of equal row sizes. The Lean target encodes row order by counts of longer rows.",
+      "hypotheses": "A valid positive row index is bounded by the original largest part. A valid occurrence mark has a positive index bounded by the size multiplicity.",
+      "nonvacuity": "For a partition with sole part four, all four conjugate rows have size one, and their marks become the four distinct occurrence indices.",
+      "quantifiers": "The full-set correspondence acts on every valid row mark and every valid occurrence mark after dropping the two threshold filters.",
+      "scope_and_credit": "The paper invokes conjugation for aggregate largest-part and part counts. The marked-row formulas specify how the frozen construction uses that operation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the two sizes agree, the removal and insertion restore the same multiset, and the occurrence index records the same size. Both operations retain positive parts.",
+      "clause": "threshold-exchange",
+      "conclusion": "The operations preserve total weight and their marks identify the exchange amounts in both directions, so each exchange can be reversed.",
+      "definitions": "The forward rule removes threshold-many copies of the marked size and inserts marked-size-many copies of the threshold part. The latter number is the occurrence index.",
+      "dependencies": "Mathlib multiset differences and sums implement the exchange. The proof obligation includes cancellation using the available multiplicities on each side.",
+      "hypotheses": "The excluded left predicate guarantees enough copies for the first removal. The right index bound guarantees enough threshold copies for the reverse removal.",
+      "nonvacuity": "At weight four and threshold two the marked size one in the all-ones partition is excluded and exchanges two ones for one two, marked with index one.",
+      "quantifiers": "The exchange acts on each excluded left pair with at least threshold-many copies of its marked size, and its inverse starts at each right mark of threshold size.",
+      "scope_and_credit": "This equal-weight exchange is a specification of the frozen formalization. The article supplies the requested counting correspondence and leaves its bijection open in the cited version.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty domain requires no traversal. Above the weight, the threshold branches cannot fire on valid states. At equality the relevant excluded branch is taken.",
+      "clause": "bounded-traversal",
+      "conclusion": "The bound is the weight plus one raised to itself. The branches preserve the current state once the opposite-side image satisfies its admissibility condition.",
+      "definitions": "The forward step tests the conjugate mark for threshold size and uses the inverse exchange when needed. The reverse step tests for a high-multiplicity size and uses the forward exchange.",
+      "dependencies": "Termination within the bound is a proof obligation. A same-side vertex is determined by the marked size and the multiplicities of sizes from one through the weight. The full-set conjugation bounds the other side by the same count.",
+      "hypotheses": "The two full-set maps must invert one another on valid marks, and the exchange must invert on the excluded subsets. These invariants supply the path and preserve valid states.",
+      "nonvacuity": "At weight four and threshold two, marking row one of the partition with parts three and one gives a conjugate occurrence of size two and requires an exchange step.",
+      "quantifiers": "Both iteration rules apply under the universal parameter binder, starting at every admissible mark in their respective subtypes.",
+      "scope_and_credit": "The finite bound and state transitions are specific to the frozen construction. They apply uniformly to the full problem rather than bounding the input weight or threshold.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At weight zero both subtypes are empty. Above the weight both directions use conjugation alone because the two filters exclude no valid mark.",
+      "clause": "inverse-equivalence",
+      "conclusion": "One Lean equivalence supplies mutual inverseness and both value equations fix its directions to the specified procedures. This witness gives the requested equality of counts.",
+      "definitions": "The forward evaluation projects the value of the equivalence to the underlying occurrence triple. The inverse evaluation projects back to the underlying marked pair.",
+      "dependencies": "The proposition uses only Mathlib and local definitions. The related fixed overpartition declaration concerns a different carrier and an alternating-sum equality.",
+      "hypotheses": "A proof must show the bounded forward and backward traversals finish at permitted marks, using the full-set and excluded-set inverse properties.",
+      "nonvacuity": "The authors’ example at weight four and threshold two has nine marks on each side. Both equations still constrain the witness at each of those marks.",
+      "quantifiers": "For every natural weight and positive threshold there must be one equivalence, and its two equations range over every element of their respective subtypes.",
+      "scope_and_credit": "Remark One and the conclusion seek a combinatorial and specifically bijective proof. The original authors leave the maps to the solver, and the frozen target prescribes one witness.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ec6ce8c55f7ca6408184b60ce921a76a5629866ded21cfc2e01a168396a5d476",
+  "repository": "lean4human/L4H-20261211-061441-DEF2-OrdinaryPartitionMultiplicityThresholdBijection",
+  "reviewer_operation": "site-review-ol-q2y1NMGWTtHgxiHyKJ-gxqRlLgXxWtBWT2G_tevs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section Two, subsection Four on pages eight and nine establishes the two counted collections for all nonnegative weights and positive thresholds. Remark One on page eleven and the concluding remarks on page sixteen ask for the combinatorial and specifically bijective proof of this same identity. The seven clauses cover both collections and the entire witness prescribed by the frozen manuscript, including its two directions, exchange conditions, fixed-state branches, and iteration bound.",
+  "source_digest": "651d0ce3f7766c88e3cca7f844a6487099f266ea0ea15e86dd810b28a6f06f77",
+  "target_id": "proposition"
+}
