@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n$ be a nonnegative integer and $k$ a positive integer. A partition is an unrestricted ordinary partition of $n$ into positive parts. Write $m_r(\\lambda)$ for the multiplicity of size $r$ and $L(\\lambda)$ for the largest part, with $L(\\varnothing)=0$.",
+      "id": "partition-domain",
+      "lean_fragment": "  ∀ (n k : ℕ), 0 < k →\n    let Candidate := Multiset ℕ × ℕ\n    let Occurrence := Multiset ℕ × ℕ × ℕ\n    let isPartition := fun (parts : Multiset ℕ) =>\n      parts.sum = n ∧ (∀ r ∈ parts, 0 < r)\n    let largest := fun (parts : Multiset ℕ) => parts.toFinset.sup id",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nA_{n,k}=\\{(\\lambda,r):\\lambda\\text{ partitions }n,\\ 1\\le r\\le L(\\lambda),\\ m_r(\\lambda)<k\\}\n$$",
+      "id": "eligible-size",
+      "lean_fragment": "    let A := {x : Candidate // isPartition x.1 ∧\n      1 ≤ x.2 ∧ x.2 ≤ largest x.1 ∧ x.1.count x.2 < k}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nB_{n,k}=\\{(\\mu,s,t):\\mu\\text{ partitions }n,\\ s\\ne k,\\ 1\\le t\\le m_s(\\mu)\\}.\n$$\nThe first set includes sizes of multiplicity zero. In the second set, $t$ marks one particular occurrence of the part size $s$. Thus the right-hand side counts all occurrences, rather than just distinct sizes.",
+      "id": "nonthreshold-occurrence",
+      "lean_fragment": "    let B := {y : Occurrence // isPartition y.1 ∧\n      1 ≤ y.2.2 ∧ y.2.2 ≤ y.1.count y.2.1 ∧ y.2.1 ≠ k}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Lean target specifies one construction. First allow all marks on each side, by dropping $m_r(\\lambda)<k$ and $s\\ne k$. The full-set map $F$ transposes the Ferrers diagram and marks row $r$ of the conjugate of $\\lambda$. If that row has size $s$, its index among rows of size $s$ is $r$ minus the number of rows of size greater than $s$. The inverse recovers the row index by adding the number of longer rows and then transposes back.",
+      "id": "ferrers-marking",
+      "lean_fragment": "    let height := fun (parts : Multiset ℕ) (r : ℕ) =>\n      (parts.filter (fun s => r ≤ s)).card\n    let conjugate := fun (parts : Multiset ℕ) =>\n      (Finset.range (largest parts)).val.map (fun i => height parts (i + 1))\n    let greaterCount := fun (parts : Multiset ℕ) (s : ℕ) =>\n      (parts.filter (fun r => s < r)).card\n    let rowToOccurrence := fun (x : Candidate) =>\n      let parts := conjugate x.1\n      let size := height x.1 x.2\n      (parts, size, x.2 - greaterCount parts size)\n    let occurrenceToRow := fun (y : Occurrence) =>\n      (conjugate y.1, greaterCount y.1 y.2.1 + y.2.2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "On the excluded pairs, where $m_r(\\lambda)\\ge k$, the map $G$ removes $k$ copies of $r$ and inserts $r$ copies of $k$. It marks the resulting occurrence of size $k$ with index $r$. The inverse uses the marked index to reverse the exchange.",
+      "id": "threshold-exchange",
+      "lean_fragment": "    let replaceWithThreshold := fun (x : Candidate) =>\n      (x.1 - Multiset.replicate k x.2 + Multiset.replicate x.2 k, k, x.2)\n    let restoreFromThreshold := fun (y : Occurrence) =>\n      (y.1 - Multiset.replicate y.2.2 k + Multiset.replicate k y.2.2, y.2.2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Starting in $A_{n,k}$, apply $F$ and return the result if its marked size is different from $k$. Otherwise apply $G^{-1}$ and repeat. Starting in $B_{n,k}$, reverse the procedure, alternating $F^{-1}$ with $G$ whenever $F^{-1}$ yields an excluded pair. Prove that these operations give mutually inverse maps. The formalization uses $(n+1)^{n+1}$ iterations of each step, with the state unchanged after reaching an allowed output.",
+      "id": "bounded-traversal",
+      "lean_fragment": "    let stepA := fun (x : Candidate) =>\n      let y := rowToOccurrence x\n      if y.2.1 = k then restoreFromThreshold y else x\n    let stepB := fun (y : Occurrence) =>\n      let x := occurrenceToRow y\n      if k ≤ x.1.count x.2 then replaceWithThreshold x else y\n    let bound := (n + 1) ^ (n + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that these operations give mutually inverse maps. The formalization uses $(n+1)^{n+1}$ iterations of each step, with the state unchanged after reaching an allowed output.",
+      "id": "inverse-equivalence",
+      "lean_fragment": "    let bound := (n + 1) ^ (n + 1)\n    ∃ e : A ≃ B,\n      (∀ x : A, (e x).val =\n        rowToOccurrence (Function.iterate stepA bound x.val)) ∧\n      (∀ y : B, (e.symm y).val =\n        occurrenceToRow (Function.iterate stepB bound y.val))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ff63f3744940e8f3091c0ef0f0510c7c6679e131",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target specifies a construction in both directions. It transposes Ferrers diagrams, exchanges blocks of equal total weight, and prescribes a uniform number of alternating steps.",
+      "credit": "Subhash Chand Bhoria, Pramod Eyyunni, and Subhrangsu Santra established the enumeration identity by generating functions and asked for the bijective proof. The particular maps belong to the Lean4Human formalization.",
+      "motivation": "The authors proved an enumeration identity for ordinary partitions. They then asked for a bijection pairing eligible sizes with individual occurrences of parts whose size differs from the threshold.",
+      "statement": "Give a bijective proof of the ordinary-partition identity of Bhoria, Eyyunni and Santra. For every $n\\ge 0$ and $k\\ge 1$, construct a bijection between\n$$\nA_{n,k}=\\{(\\lambda,r):\\lambda\\text{ partitions }n,\\ 1\\le r\\le L(\\lambda),\\ m_r(\\lambda)<k\\}\n$$\nand\n$$\nB_{n,k}=\\{(\\mu,s,t):\\mu\\text{ partitions }n,\\ s\\ne k,\\ 1\\le t\\le m_s(\\mu)\\}.\n$$\nThe first set includes sizes of multiplicity zero. In the second set, $t$ marks one particular occurrence of the part size $s$. Thus the right-hand side counts all occurrences, rather than just distinct sizes.\n\nThe Lean target specifies one construction. First allow all marks on each side, by dropping $m_r(\\lambda)<k$ and $s\\ne k$. The full-set map $F$ transposes the Ferrers diagram and marks row $r$ of the conjugate of $\\lambda$. If that row has size $s$, its index among rows of size $s$ is $r$ minus the number of rows of size greater than $s$. The inverse recovers the row index by adding the number of longer rows and then transposes back.\n\nOn the excluded pairs, where $m_r(\\lambda)\\ge k$, the map $G$ removes $k$ copies of $r$ and inserts $r$ copies of $k$. It marks the resulting occurrence of size $k$ with index $r$. The inverse uses the marked index to reverse the exchange. Starting in $A_{n,k}$, apply $F$ and return the result if its marked size is different from $k$. Otherwise apply $G^{-1}$ and repeat. Starting in $B_{n,k}$, reverse the procedure, alternating $F^{-1}$ with $G$ whenever $F^{-1}$ yields an excluded pair. Prove that these operations give mutually inverse maps. The formalization uses $(n+1)^{n+1}$ iterations of each step, with the state unchanged after reaching an allowed output.",
+      "title": "A bijective proof for the partition multiplicity threshold identity"
+    },
+    "zh": {
+      "contribution": "冻结目标规定了双射的两个方向。构造转置费雷尔图，交换总重相等的部件块，并给出统一的交替迭代次数。",
+      "credit": "Subhash Chand Bhoria、Pramod Eyyunni 和 Subhrangsu Santra 用生成函数证明计数恒等式，并提出双射证明请求。题面中的具体映射由 Lean4Human 这次形式化规定。",
+      "motivation": "原作者先证明普通分拆的计数恒等式，随后征求一个双射，将重数低于阈值的合格大小与大小不同于阈值的部件逐次配对。",
+      "statement": "对 Bhoria、Eyyunni 和 Santra 的普通分拆恒等式给出双射证明。对每个 $n\\ge 0$ 和 $k\\ge 1$，构造下列两集合之间的双射：\n$$\nA_{n,k}=\\{(\\lambda,r):\\lambda\\text{ 是 }n\\text{ 的分拆},\\ 1\\le r\\le L(\\lambda),\\ m_r(\\lambda)<k\\},\n$$\n$$\nB_{n,k}=\\{(\\mu,s,t):\\mu\\text{ 是 }n\\text{ 的分拆},\\ s\\ne k,\\ 1\\le t\\le m_s(\\mu)\\}.\n$$\n左边计入重数为零的大小。右边用 $t$ 标记大小为 $s$ 的某一次出现，逐次计数。\n\nLean 目标固定以下一种构造。先去掉 $m_r(\\lambda)<k$ 和 $s\\ne k$ 两个条件。全集上的映射 $F$ 将 Ferrers 图转置，并标记共轭分拆的第 $r$ 行。若该行的长度为 $s$，则它在长度为 $s$ 的各行中的编号是 $r$ 减去长度大于 $s$ 的行数。逆映射先加回较长行的行数以还原行号，再转置。\n\n对于原来排除的数对，即满足 $m_r(\\lambda)\\ge k$ 的数对，映射 $G$ 移去 $k$ 个大小为 $r$ 的部件，加入 $r$ 个大小为 $k$ 的部件，并标记结果中大小为 $k$ 的第 $r$ 次出现。逆映射用标记编号逆转这一交换。从 $A_{n,k}$ 出发，先应用 $F$。若所得标记部件大小不同于 $k$，便返回结果。否则先应用 $G^{-1}$，再重复。由 $B_{n,k}$ 出发时反向操作，每当 $F^{-1}$ 给出被排除的数对，就应用 $G$ 并继续。证明这两套操作互为逆映射。形式化将每一方向的步骤迭代 $(n+1)^{n+1}$ 次，到达可返回结果后保持状态不变。",
+      "title": "分拆重数阈值恒等式的双射证明"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-061441-DEF2-OrdinaryPartitionMultiplicityThresholdBijection",
+  "review_scope": {
+    "boundary_cases": "The empty partition has no valid marks. Missing sizes qualify up to the inclusive largest part. Threshold equality is excluded, and thresholds above the weight retain all full-set marks.",
+    "correspondence": {
+      "conclusion": "For each parameter pair, the formalization asks for one equivalence and fixes both of its directional values by iterations on the marked carriers.",
+      "correspondence": "The two marked subtypes count exactly the individual contributions to the two sides. An equivalence with the prescribed evaluations supplies a specific answer to the source request.",
+      "definitions": "Page eight counts positive sizes up to and including the largest part that occur fewer times than the threshold. Page nine and the proof on page eleven count individual occurrences of parts of other sizes.",
+      "hypotheses": "The threshold is a positive integer, and the coefficient index begins at zero. The target uses natural weights, a positive threshold and ordinary partitions into positive parts.",
+      "reviewer": "site-review-ol-q2y1NMGWTtHgxiHyKJ-gxqRlLgXxWtBWT2G_tevs",
+      "scope": "The original question permits any valid bijective proof. The formalization prescribes one construction using conjugation, equal-weight exchanges and bounded alternating paths on the same marked sets.",
+      "source_statement": "Page eleven asks for a combinatorial proof and page sixteen asks for a bijective proof of the ordinary-partition identity in Theorem Two dot Nine."
+    },
+    "dependencies": "The target imports Mathlib and defines the carriers and all operations locally. The fixed Trureturing theorem for the overpartition analogue answers Question Three on page seventeen.",
+    "domains": "Both carriers use ordinary partitions of the same arbitrary nonnegative weight, with natural size and occurrence marks. The threshold is any positive natural number.",
+    "nonvacuity": "At weight four and threshold two the authors give an instance with nine eligible sizes counted across partitions and nine individual nonthreshold occurrences.",
+    "preparer": "site-publication-ff63f3744940e8f3091c0ef0f0510c7c6679e131",
+    "reviewer": "site-review-ol-q2y1NMGWTtHgxiHyKJ-gxqRlLgXxWtBWT2G_tevs",
+    "source_sha256": "651d0ce3f7766c88e3cca7f844a6487099f266ea0ea15e86dd810b28a6f06f77",
+    "target_digest": "24022664b514657b96ad237643fcd7889a20fac56cf4d7fab74c1e9fd159bc54"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Subhash Chand Bhoria",
+      "Pramod Eyyunni",
+      "Subhrangsu Santra"
+    ],
+    "locator": "Section Four, concluding remarks, page sixteen, in the sentence requesting a bijective proof of the equation in Theorem Two dot Nine.",
+    "path": "README.md",
+    "prior_credit": "The three authors proved the underlying enumeration identity by generating functions and requested a combinatorial proof in Remark One. In the conclusion they specifically requested a bijective proof. The formal target specifies a pair of constructed maps using Ferrers conjugation and exchanges of equal-weight blocks.",
+    "revision": "ff63f3744940e8f3091c0ef0f0510c7c6679e131",
+    "sha256": "651d0ce3f7766c88e3cca7f844a6487099f266ea0ea15e86dd810b28a6f06f77"
+  },
+  "source_digest": "651d0ce3f7766c88e3cca7f844a6487099f266ea0ea15e86dd810b28a6f06f77",
+  "sources": {
+    "README.md": {
+      "sha256": "651d0ce3f7766c88e3cca7f844a6487099f266ea0ea15e86dd810b28a6f06f77"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n k : ℕ), 0 < k →\n    let Candidate := Multiset ℕ × ℕ\n    let Occurrence := Multiset ℕ × ℕ × ℕ\n    let isPartition := fun (parts : Multiset ℕ) =>\n      parts.sum = n ∧ (∀ r ∈ parts, 0 < r)\n    let largest := fun (parts : Multiset ℕ) => parts.toFinset.sup id\n    let A := {x : Candidate // isPartition x.1 ∧\n      1 ≤ x.2 ∧ x.2 ≤ largest x.1 ∧ x.1.count x.2 < k}\n    let B := {y : Occurrence // isPartition y.1 ∧\n      1 ≤ y.2.2 ∧ y.2.2 ≤ y.1.count y.2.1 ∧ y.2.1 ≠ k}\n    let height := fun (parts : Multiset ℕ) (r : ℕ) =>\n      (parts.filter (fun s => r ≤ s)).card\n    let conjugate := fun (parts : Multiset ℕ) =>\n      (Finset.range (largest parts)).val.map (fun i => height parts (i + 1))\n    let greaterCount := fun (parts : Multiset ℕ) (s : ℕ) =>\n      (parts.filter (fun r => s < r)).card\n    let rowToOccurrence := fun (x : Candidate) =>\n      let parts := conjugate x.1\n      let size := height x.1 x.2\n      (parts, size, x.2 - greaterCount parts size)\n    let occurrenceToRow := fun (y : Occurrence) =>\n      (conjugate y.1, greaterCount y.1 y.2.1 + y.2.2)\n    let replaceWithThreshold := fun (x : Candidate) =>\n      (x.1 - Multiset.replicate k x.2 + Multiset.replicate x.2 k, k, x.2)\n    let restoreFromThreshold := fun (y : Occurrence) =>\n      (y.1 - Multiset.replicate y.2.2 k + Multiset.replicate k y.2.2, y.2.2)\n    let stepA := fun (x : Candidate) =>\n      let y := rowToOccurrence x\n      if y.2.1 = k then restoreFromThreshold y else x\n    let stepB := fun (y : Occurrence) =>\n      let x := occurrenceToRow y\n      if k ≤ x.1.count x.2 then replaceWithThreshold x else y\n    let bound := (n + 1) ^ (n + 1)\n    ∃ e : A ≃ B,\n      (∀ x : A, (e x).val =\n        rowToOccurrence (Function.iterate stepA bound x.val)) ∧\n      (∀ y : B, (e.symm y).val =\n        occurrenceToRow (Function.iterate stepB bound y.val))\n",
+    "state": "preparing",
+    "target_digest": "24022664b514657b96ad237643fcd7889a20fac56cf4d7fab74c1e9fd159bc54"
+  },
+  "target_id": "proposition"
+}
