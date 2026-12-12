@@ -1,5 +1,7 @@
 import Mathlib
 
+open scoped Function
+
 def wishpool_target_prop : Prop :=
   ∀ (n k : ℕ), 0 < k →
     let Candidate := Multiset ℕ × ℕ
@@ -36,6 +38,6 @@ def wishpool_target_prop : Prop :=
     let bound := (n + 1) ^ (n + 1)
     ∃ e : A ≃ B,
       (∀ x : A, (e x).val =
-        rowToOccurrence (Function.iterate stepA bound x.val)) ∧
+        rowToOccurrence ((stepA^[bound]) x.val)) ∧
       (∀ y : B, (e.symm y).val =
-        occurrenceToRow (Function.iterate stepB bound y.val))
+        occurrenceToRow ((stepB^[bound]) y.val))
