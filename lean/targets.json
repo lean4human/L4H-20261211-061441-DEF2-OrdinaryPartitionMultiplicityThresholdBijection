@@ -24,6 +24,30 @@
           "value": "将普通分拆中符合条件的大小与各普通分拆中大小不同于阈值的部件逐次配对。冻结的构造在带标记的普通分拆上给出了正反两个方向。"
         }
       },
+      "review": {
+        "boundary_cases": "For weight zero, there are no valid marks on either side. Threshold one retains precisely the missing sizes on the left. When the threshold exceeds the weight, both threshold restrictions are automatic.",
+        "correspondence": {
+          "conclusion": "For each total weight and positive threshold, the equivalence must realize the displayed forward procedure and its inverse on every admissible marked object.",
+          "correspondence": "The theorem states equality of the cardinalities expressed by the two marked sets. The requested bijective proof is represented by a specified equivalence and its two evaluation laws.",
+          "definitions": "An ordinary partition is represented by the multiset of its positive parts. The first mark is a size in the closed positive interval through the largest part. The second mark identifies an individual occurrence by its size and index.",
+          "hypotheses": "The total weight ranges over all natural numbers and the threshold is positive. The left count imposes a strict multiplicity bound, and the right count excludes the threshold size.",
+          "reviewer": "site-review-8FpL4oWQFaI6XgUTiLiTtagWm8X4b3s-e-cwfOviRxA",
+          "scope": "The source asks for a bijective proof of the ordinary-partition identity. The frozen text identifies the prescribed construction as its formalization choice. The independently posed overpartition problem has a different carrier.",
+          "source_statement": "The concluding remarks on page sixteen ask for a bijective proof of the equation in Theorem Two dot Nine. Remark One on page eleven requests a combinatorial proof of the same equation."
+        },
+        "dependencies": "The frozen proposition uses Mathlib multisets, finite ranges, equivalences and scoped function iteration. Its two maps and the predicates defining their carriers are specified inside the target.",
+        "domains": "The partition carrier uses positive natural parts with the prescribed total weight. Occurrence labels are one-based and bounded by the multiplicity of their size.",
+        "evidence": {
+          "audit_sha256": "2bf8639bf70b7c51f15ac57058a6bf520edd879f023b7a860016da0a4e53def3",
+          "owner_pull_request": 2,
+          "proposal_sha256": "8931536a488b3053244312a73c87cb9cd9d047751a63667d8e53e8a6865b5c6b"
+        },
+        "nonvacuity": "The theorem applies uniformly to all weights and positive thresholds. The example of weight four and threshold two already gives nine marked objects on each side.",
+        "preparer": "site-publication-e411d38073dda234f0e2fb2c9dc22a4127712d45",
+        "reviewer": "site-review-8FpL4oWQFaI6XgUTiLiTtagWm8X4b3s-e-cwfOviRxA",
+        "source_sha256": "977f501b9a25e69353201b60bbb0dceb6786ef7b1c9fb8d6fb70a68de247d4d4",
+        "target_digest": "b08de82c122c871e7b271535615a7c5c842cbe1aec84b602d41a2f62372c0e5a"
+      },
       "source": {
         "authors": [
           "Subhash Chand Bhoria",
@@ -36,7 +60,7 @@
         "revision": "e411d38073dda234f0e2fb2c9dc22a4127712d45",
         "sha256": "977f501b9a25e69353201b60bbb0dceb6786ef7b1c9fb8d6fb70a68de247d4d4"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b08de82c122c871e7b271535615a7c5c842cbe1aec84b602d41a2f62372c0e5a"
     }
   }
