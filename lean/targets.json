@@ -33,11 +33,11 @@
         "locator": "Section Four, concluding remarks, page sixteen, in the sentence requesting a bijective proof of the equation in Theorem Two dot Nine.",
         "path": "README.md",
         "prior_credit": "The three authors proved the underlying enumeration identity by generating functions and requested a combinatorial proof in Remark One. In the conclusion they specifically requested a bijective proof. The formal target specifies a pair of constructed maps using Ferrers conjugation and exchanges of equal-weight blocks.",
-        "revision": "ff63f3744940e8f3091c0ef0f0510c7c6679e131",
-        "sha256": "651d0ce3f7766c88e3cca7f844a6487099f266ea0ea15e86dd810b28a6f06f77"
+        "revision": "e411d38073dda234f0e2fb2c9dc22a4127712d45",
+        "sha256": "977f501b9a25e69353201b60bbb0dceb6786ef7b1c9fb8d6fb70a68de247d4d4"
       },
       "state": "preparing",
-      "target_digest": "24022664b514657b96ad237643fcd7889a20fac56cf4d7fab74c1e9fd159bc54"
+      "target_digest": "b08de82c122c871e7b271535615a7c5c842cbe1aec84b602d41a2f62372c0e5a"
     }
   }
 }
